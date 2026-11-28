@@ -10,6 +10,7 @@ updates:
       default-days: 1
     directory: /
     rebase-strategy: disabled
+    versioning-strategy: increase
     reviewers:
       - igalklebanov
     schedule:
@@ -19,6 +20,10 @@ updates:
     cooldown:
       default-days: 1
     directory: /
+    groups:
+      codeql-action:
+        patterns:
+          - github/codeql-action*
     rebase-strategy: disabled
     reviewers:
       - igalklebanov
