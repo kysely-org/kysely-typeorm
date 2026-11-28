@@ -9,7 +9,7 @@ import type { QueryRunner } from 'typeorm'
 import { ISOLATION_LEVELS } from './isolation-levels.mjs'
 import { isObject } from './type-utils.mjs'
 
-export const QUERY_RUNNER: unique symbol = Symbol('queryRunner')
+export const PRIVATE_GET_QUERY_RUNNER_METHOD: unique symbol = Symbol()
 
 export class KyselyTypeORMConnection implements DatabaseConnection {
 	readonly #queryRunner: QueryRunner
@@ -18,7 +18,7 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 		this.#queryRunner = queryRunner
 	}
 
-	get [QUERY_RUNNER](): QueryRunner {
+	[PRIVATE_GET_QUERY_RUNNER_METHOD](): QueryRunner {
 		return this.#queryRunner
 	}
 
