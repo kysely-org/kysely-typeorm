@@ -43,10 +43,6 @@ for (const dialect of [
 		})
 
 		afterAll(async () => {
-			if (dialect === 'mysql') {
-				setTimeout(() => process.exit(0), 1_000)
-			}
-
 			await ctx.kysely.destroy()
 		})
 
