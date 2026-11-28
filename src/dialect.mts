@@ -8,7 +8,7 @@ import type {
 	QueryCompiler,
 } from 'kysely'
 
-import { KyselyTypeORMAdapter } from './adapter.mjs'
+import { createKyselyTypeORMAdapter } from './adapter.mjs'
 import type { KyselyTypeORMDialectConfig } from './config.mjs'
 import { KyselyTypeORMDriver } from './driver.mjs'
 import { assertSupportedDialect } from './supported-dialects.mjs'
@@ -22,7 +22,7 @@ export class KyselyTypeORMDialect implements Dialect {
 	}
 
 	createAdapter(): DialectAdapter {
-		return new KyselyTypeORMAdapter(this.#config)
+		return createKyselyTypeORMAdapter(this.#config)
 	}
 
 	createDriver(): Driver {
