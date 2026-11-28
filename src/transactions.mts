@@ -21,7 +21,7 @@ import { KyselyTypeORMDialect } from './dialect.mjs'
  * try {
  *   await queryRunner.manager.save(person)
  *
- *   const trx = transactionFromQueryRunner(kysely, queryRunner)
+ *   const trx = fromTypeORMQueryRunner(kysely, queryRunner)
  *
  *   await trx.insertInto('pet').values(pet).execute()
  *
@@ -35,7 +35,7 @@ import { KyselyTypeORMDialect } from './dialect.mjs'
  * }
  * ```
  */
-export function transactionFromQueryRunner<DB>(
+export function fromTypeORMQueryRunner<DB>(
 	db: Kysely<DB>,
 	queryRunner: QueryRunner,
 ): Transaction<DB> {
@@ -86,13 +86,13 @@ export function transactionFromQueryRunner<DB>(
  * await kysely.transaction().execute(async (trx) => {
  *   await trx.insertInto('person').values(person).execute()
  *
- *   const queryRunner = await queryRunnerFromTransaction(trx)
+ *   const queryRunner = await fromKyselyTransaction(trx)
  *
  *   await queryRunner.manager.save(pet)
  * })
  * ```
  */
-export async function queryRunnerFromTransaction<DB>(
+export async function fromKyselyTransaction<DB>(
 	trx: Transaction<DB>,
 ): Promise<QueryRunner> {
 	if (!trx.isTransaction) {

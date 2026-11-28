@@ -13,7 +13,3 @@ export type {
 	NonAttribute,
 	SimpleArray,
 } from './kyselify.mjs'
-export {
-	queryRunnerFromTransaction,
-	transactionFromQueryRunner,
-} from './transactions.mjs'

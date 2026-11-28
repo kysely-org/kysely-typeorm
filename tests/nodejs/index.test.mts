@@ -14,9 +14,9 @@ import { DataSource } from 'typeorm'
 import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import {
-	queryRunnerFromTransaction,
-	transactionFromQueryRunner,
-} from '../../src/index.mjs'
+	fromKyselyTransaction,
+	fromTypeORMQueryRunner,
+} from '../../src/transactions.mjs'
 
 import { PersonEntity } from './entity/Person.mjs'
 import {
@@ -269,7 +269,7 @@ for (const dialect of [
 					PersonEntity.create({ firstName: 'TypeORM', gender: 'other' }),
 				)
 
-				const trx = transactionFromQueryRunner(ctx.kysely, queryRunner)
+				const trx = fromTypeORMQueryRunner(ctx.kysely, queryRunner)
 
 				expect(trx.isTransaction).to.equal(true)
 
@@ -305,7 +305,7 @@ for (const dialect of [
 					PersonEntity.create({ firstName: 'TypeORM', gender: 'other' }),
 				)
 
-				await transactionFromQueryRunner(ctx.kysely, queryRunner)
+				await fromTypeORMQueryRunner(ctx.kysely, queryRunner)
 					.insertInto('person')
 					.values({ firstName: 'Kysely', gender: 'other' })
 					.execute()
@@ -330,7 +330,7 @@ for (const dialect of [
 					.values({ firstName: 'Kysely', gender: 'other' })
 					.execute()
 
-				const queryRunner = await queryRunnerFromTransaction(trx)
+				const queryRunner = await fromKyselyTransaction(trx)
 
 				expect(queryRunner.isTransactionActive).to.equal(true)
 
@@ -358,7 +358,7 @@ for (const dialect of [
 				.values({ firstName: 'Kysely', gender: 'other' })
 				.execute()
 
-			await (await queryRunnerFromTransaction(trx)).manager.save(
+			await (await fromKyselyTransaction(trx)).manager.save(
 				PersonEntity.create({ firstName: 'TypeORM', gender: 'other' }),
 			)
 
@@ -380,7 +380,7 @@ for (const dialect of [
 				await queryRunner.startTransaction()
 
 				try {
-					const trx = transactionFromQueryRunner(ctx.kysely, queryRunner)
+					const trx = fromTypeORMQueryRunner(ctx.kysely, queryRunner)
 
 					await queryRunner[method]()
 
@@ -400,7 +400,7 @@ for (const dialect of [
 							.values({ firstName: 'Kysely', gender: 'other' })
 							.execute()
 
-						await (await queryRunnerFromTransaction(trx))[method]()
+						await (await fromKyselyTransaction(trx))[method]()
 
 						await getFirstNames(trx)
 					}),
@@ -418,7 +418,7 @@ for (const dialect of [
 			it(`should abort the controlled transaction when typeorm calls ${method} on its query runner`, async () => {
 				const trx = await ctx.kysely.startTransaction().execute()
 
-				await (await queryRunnerFromTransaction(trx))[method]()
+				await (await fromKyselyTransaction(trx))[method]()
 
 				await expect(trx.commit().execute()).rejects.toThrow(
 					SETTLED_ERROR_MESSAGE,
@@ -434,16 +434,14 @@ for (const dialect of [
 			const queryRunner = ctx.typeORMDataSource.createQueryRunner()
 
 			try {
-				expect(() =>
-					transactionFromQueryRunner(ctx.kysely, queryRunner),
-				).to.throw("The query runner isn't in a transaction!")
+				expect(() => fromTypeORMQueryRunner(ctx.kysely, queryRunner)).to.throw(
+					"The query runner isn't in a transaction!",
+				)
 			} finally {
 				await queryRunner.release()
 			}
 
-			expect(() =>
-				transactionFromQueryRunner(ctx.kysely, queryRunner),
-			).to.throw(
+			expect(() => fromTypeORMQueryRunner(ctx.kysely, queryRunner)).to.throw(
 				dialect === 'sqljs'
 					? "The query runner isn't in a transaction!"
 					: 'The query runner is released!',
@@ -455,9 +453,7 @@ for (const dialect of [
 				CONFIGS[dialect].typeORMDataSourceOptions,
 			).createQueryRunner()
 
-			expect(() =>
-				transactionFromQueryRunner(ctx.kysely, queryRunner),
-			).to.throw(
+			expect(() => fromTypeORMQueryRunner(ctx.kysely, queryRunner)).to.throw(
 				"The query runner doesn't belong to the Kysely instance's data source!",
 			)
 		})
