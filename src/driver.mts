@@ -3,19 +3,32 @@ import {
 	type DatabaseConnection,
 	type Driver,
 	IdentifierNode,
+	MysqlDriver,
+	PostgresDriver,
 	type QueryCompiler,
 	RawNode,
+	SqliteDriver,
 	type TransactionSettings,
 } from 'kysely'
 
 import type { KyselyTypeORMDialectConfig } from './config.mjs'
 import { KyselyTypeORMConnection } from './connection.mjs'
+import type { SupportedDialect } from './supported-dialects.mjs'
+
+type SavepointDriver = Pick<
+	Driver,
+	'releaseSavepoint' | 'rollbackToSavepoint' | 'savepoint'
+>
 
 export class KyselyTypeORMDriver implements Driver {
 	readonly #config: KyselyTypeORMDialectConfig
+	readonly #savepointDriver: SavepointDriver
 
 	constructor(config: KyselyTypeORMDialectConfig) {
 		this.#config = config
+		this.#savepointDriver = createSavepointDriver(
+			config.typeORMDataSource.options.type as SupportedDialect,
+		)
 	}
 
 	async acquireConnection(): Promise<DatabaseConnection> {
@@ -58,15 +71,10 @@ export class KyselyTypeORMDriver implements Driver {
 		savepointName: string,
 		compileQuery: QueryCompiler['compileQuery'],
 	): Promise<void> {
-		if (this.#config.typeORMDataSource.options.type === 'mssql') {
-			return
-		}
-
-		await connection.executeQuery(
-			compileQuery(
-				parseSavepointCommand('release savepoint', savepointName),
-				createQueryId(),
-			),
+		await this.#savepointDriver.releaseSavepoint?.(
+			connection,
+			savepointName,
+			compileQuery,
 		)
 	}
 
@@ -75,16 +83,10 @@ export class KyselyTypeORMDriver implements Driver {
 		savepointName: string,
 		compileQuery: QueryCompiler['compileQuery'],
 	): Promise<void> {
-		await connection.executeQuery(
-			compileQuery(
-				parseSavepointCommand(
-					this.#config.typeORMDataSource.options.type === 'mssql'
-						? 'rollback transaction'
-						: 'rollback to savepoint',
-					savepointName,
-				),
-				createQueryId(),
-			),
+		await this.#savepointDriver.rollbackToSavepoint?.(
+			connection,
+			savepointName,
+			compileQuery,
 		)
 	}
 
@@ -99,18 +101,46 @@ export class KyselyTypeORMDriver implements Driver {
 		savepointName: string,
 		compileQuery: QueryCompiler['compileQuery'],
 	): Promise<void> {
+		await this.#savepointDriver.savepoint?.(
+			connection,
+			savepointName,
+			compileQuery,
+		)
+	}
+}
+
+function createSavepointDriver(dialect: SupportedDialect): SavepointDriver {
+	switch (dialect) {
+		case 'aurora-mysql':
+		case 'mysql':
+			return new MysqlDriver({} as never)
+		case 'aurora-postgres':
+		case 'postgres':
+			return new PostgresDriver({} as never)
+		case 'mssql':
+			return MSSQL_SAVEPOINT_DRIVER
+		default:
+			return new SqliteDriver({} as never)
+	}
+}
+
+const MSSQL_SAVEPOINT_DRIVER: SavepointDriver = {
+	async rollbackToSavepoint(connection, savepointName, compileQuery) {
 		await connection.executeQuery(
 			compileQuery(
-				parseSavepointCommand(
-					this.#config.typeORMDataSource.options.type === 'mssql'
-						? 'save transaction'
-						: 'savepoint',
-					savepointName,
-				),
+				parseSavepointCommand('rollback transaction', savepointName),
 				createQueryId(),
 			),
 		)
-	}
+	},
+	async savepoint(connection, savepointName, compileQuery) {
+		await connection.executeQuery(
+			compileQuery(
+				parseSavepointCommand('save transaction', savepointName),
+				createQueryId(),
+			),
+		)
+	},
 }
 
 function parseSavepointCommand(
