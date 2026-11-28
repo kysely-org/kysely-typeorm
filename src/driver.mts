@@ -1,4 +1,12 @@
-import type { DatabaseConnection, Driver, TransactionSettings } from 'kysely'
+import {
+	createQueryId,
+	type DatabaseConnection,
+	type Driver,
+	IdentifierNode,
+	type QueryCompiler,
+	RawNode,
+	type TransactionSettings,
+} from 'kysely'
 
 import type { KyselyTypeORMDialectConfig } from './config.mjs'
 import { KyselyTypeORMConnection } from './connection.mjs'
@@ -45,9 +53,72 @@ export class KyselyTypeORMDriver implements Driver {
 		await connection.release()
 	}
 
+	async releaseSavepoint(
+		connection: KyselyTypeORMConnection,
+		savepointName: string,
+		compileQuery: QueryCompiler['compileQuery'],
+	): Promise<void> {
+		if (this.#config.typeORMDataSource.options.type === 'mssql') {
+			return
+		}
+
+		await connection.executeQuery(
+			compileQuery(
+				parseSavepointCommand('release savepoint', savepointName),
+				createQueryId(),
+			),
+		)
+	}
+
+	async rollbackToSavepoint(
+		connection: KyselyTypeORMConnection,
+		savepointName: string,
+		compileQuery: QueryCompiler['compileQuery'],
+	): Promise<void> {
+		await connection.executeQuery(
+			compileQuery(
+				parseSavepointCommand(
+					this.#config.typeORMDataSource.options.type === 'mssql'
+						? 'rollback transaction'
+						: 'rollback to savepoint',
+					savepointName,
+				),
+				createQueryId(),
+			),
+		)
+	}
+
 	async rollbackTransaction(
 		connection: KyselyTypeORMConnection,
 	): Promise<void> {
 		await connection.rollbackTransaction()
 	}
+
+	async savepoint(
+		connection: KyselyTypeORMConnection,
+		savepointName: string,
+		compileQuery: QueryCompiler['compileQuery'],
+	): Promise<void> {
+		await connection.executeQuery(
+			compileQuery(
+				parseSavepointCommand(
+					this.#config.typeORMDataSource.options.type === 'mssql'
+						? 'save transaction'
+						: 'savepoint',
+					savepointName,
+				),
+				createQueryId(),
+			),
+		)
+	}
+}
+
+function parseSavepointCommand(
+	command: string,
+	savepointName: string,
+): RawNode {
+	return RawNode.createWithChildren([
+		RawNode.createWithSql(`${command} `),
+		IdentifierNode.create(savepointName),
+	])
 }

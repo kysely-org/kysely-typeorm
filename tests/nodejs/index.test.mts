@@ -244,5 +244,54 @@ for (const dialect of [
 				)
 			})
 		}
+
+		it('should roll back to a savepoint in a controlled transaction', async () => {
+			const trx = await ctx.kysely.startTransaction().execute()
+
+			await trx
+				.insertInto('person')
+				.values({ firstName: 'Before', gender: 'other' })
+				.execute()
+
+			const trxAfterSavepoint = await trx.savepoint('sp1').execute()
+
+			await trxAfterSavepoint
+				.insertInto('person')
+				.values({ firstName: 'After', gender: 'other' })
+				.execute()
+
+			await trxAfterSavepoint.rollbackToSavepoint('sp1').execute()
+			await trx.commit().execute()
+
+			const firstNames = await getFirstNames()
+
+			expect(firstNames).to.include('Before')
+			expect(firstNames).to.not.include('After')
+		})
+
+		it('should release a savepoint in a controlled transaction', async () => {
+			const trx = await ctx.kysely.startTransaction().execute()
+
+			const trxAfterSavepoint = await trx.savepoint('sp1').execute()
+
+			await trxAfterSavepoint
+				.insertInto('person')
+				.values({ firstName: 'After', gender: 'other' })
+				.execute()
+
+			await trxAfterSavepoint.releaseSavepoint('sp1').execute()
+			await trx.commit().execute()
+
+			expect(await getFirstNames()).to.include('After')
+		})
+
+		async function getFirstNames(): Promise<(string | null)[]> {
+			const people = await ctx.kysely
+				.selectFrom('person')
+				.select('firstName')
+				.execute()
+
+			return people.map((person) => person.firstName)
+		}
 	})
 }
