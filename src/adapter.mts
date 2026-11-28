@@ -17,7 +17,7 @@ export function createKyselyTypeORMAdapter(
 				return () => config
 			}
 
-			const value = Reflect.get(target, property, target)
+			const value = target[property as keyof DialectAdapter]
 
 			return typeof value === 'function' ? value.bind(target) : value
 		},
