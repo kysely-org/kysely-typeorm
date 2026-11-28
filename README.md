@@ -285,4 +285,4 @@ await kysely.transaction().execute(async (trx) => {
 })
 ```
 
-Once TypeORM commits or rolls back a shared transaction, every Kysely query, commit or rollback in it throws an `AbortedTransactionError`.
+Once TypeORM commits or rolls back a shared transaction, every Kysely query, commit or rollback in it throws instead of reaching the query runner.
