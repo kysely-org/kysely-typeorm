@@ -1,13 +1,27 @@
-import { DeleteResult, type InsertResult, sql, UpdateResult } from 'kysely'
+import {
+	DeleteResult,
+	type InsertResult,
+	type Kysely,
+	sql,
+	UpdateResult,
+} from 'kysely'
 import { jsonArrayFrom as jsonArrayFromMssql } from 'kysely/helpers/mssql'
 import { jsonArrayFrom as jsonArrayFromMySQL } from 'kysely/helpers/mysql'
 import { jsonArrayFrom as jsonArrayFromPostgres } from 'kysely/helpers/postgres'
 import { jsonArrayFrom as jsonArrayFromSQLite } from 'kysely/helpers/sqlite'
 import { omit } from 'lodash'
+import { DataSource } from 'typeorm'
 import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vitest'
+
+import {
+	queryRunnerFromTransaction,
+	transactionFromQueryRunner,
+} from '../../src/index.mjs'
 
 import { PersonEntity } from './entity/Person.mjs'
 import {
+	CONFIGS,
+	type Database,
 	DEFAULT_DATA_SET,
 	initTest,
 	type PerDialect,
@@ -241,6 +255,149 @@ for (const dialect of [
 			})
 		}
 
+		it('should be able to run queries in a typeorm transaction', async () => {
+			const queryRunner = ctx.typeORMDataSource.createQueryRunner()
+
+			await queryRunner.connect()
+			await queryRunner.startTransaction()
+
+			try {
+				await queryRunner.manager.save(
+					PersonEntity.create({ firstName: 'TypeORM', gender: 'other' }),
+				)
+
+				const trx = transactionFromQueryRunner(ctx.kysely, queryRunner)
+
+				expect(trx.isTransaction).to.equal(true)
+
+				await trx
+					.insertInto('person')
+					.values({ firstName: 'Kysely', gender: 'other' })
+					.execute()
+
+				expect(await getFirstNames(trx)).to.include.members([
+					'TypeORM',
+					'Kysely',
+				])
+
+				await queryRunner.commitTransaction()
+			} finally {
+				await queryRunner.release()
+			}
+
+			expect(await getFirstNames(ctx.kysely)).to.include.members([
+				'TypeORM',
+				'Kysely',
+			])
+		})
+
+		it('should roll back queries in a typeorm transaction', async () => {
+			const queryRunner = ctx.typeORMDataSource.createQueryRunner()
+
+			await queryRunner.connect()
+			await queryRunner.startTransaction()
+
+			try {
+				await queryRunner.manager.save(
+					PersonEntity.create({ firstName: 'TypeORM', gender: 'other' }),
+				)
+
+				await transactionFromQueryRunner(ctx.kysely, queryRunner)
+					.insertInto('person')
+					.values({ firstName: 'Kysely', gender: 'other' })
+					.execute()
+
+				await queryRunner.rollbackTransaction()
+			} finally {
+				await queryRunner.release()
+			}
+
+			expect(await getFirstNames(ctx.kysely)).to.not.include.members([
+				'TypeORM',
+			])
+			expect(await getFirstNames(ctx.kysely)).to.have.lengthOf(
+				DEFAULT_DATA_SET.length,
+			)
+		})
+
+		it('should be able to run typeorm queries in a transaction', async () => {
+			await ctx.kysely.transaction().execute(async (trx) => {
+				await trx
+					.insertInto('person')
+					.values({ firstName: 'Kysely', gender: 'other' })
+					.execute()
+
+				const queryRunner = await queryRunnerFromTransaction(trx)
+
+				expect(queryRunner.isTransactionActive).to.equal(true)
+
+				await queryRunner.manager.save(
+					PersonEntity.create({ firstName: 'TypeORM', gender: 'other' }),
+				)
+
+				expect(await getFirstNames(trx)).to.include.members([
+					'TypeORM',
+					'Kysely',
+				])
+			})
+
+			expect(await getFirstNames(ctx.kysely)).to.include.members([
+				'TypeORM',
+				'Kysely',
+			])
+		})
+
+		it('should roll back typeorm queries in a transaction', async () => {
+			const trx = await ctx.kysely.startTransaction().execute()
+
+			await trx
+				.insertInto('person')
+				.values({ firstName: 'Kysely', gender: 'other' })
+				.execute()
+
+			await (await queryRunnerFromTransaction(trx)).manager.save(
+				PersonEntity.create({ firstName: 'TypeORM', gender: 'other' }),
+			)
+
+			await trx.rollback().execute()
+
+			expect(await getFirstNames(ctx.kysely)).to.have.lengthOf(
+				DEFAULT_DATA_SET.length,
+			)
+		})
+
+		it('should throw when the query runner is not in a transaction', async () => {
+			const queryRunner = ctx.typeORMDataSource.createQueryRunner()
+
+			try {
+				expect(() =>
+					transactionFromQueryRunner(ctx.kysely, queryRunner),
+				).to.throw("The query runner isn't in a transaction!")
+			} finally {
+				await queryRunner.release()
+			}
+
+			expect(() =>
+				transactionFromQueryRunner(ctx.kysely, queryRunner),
+			).to.throw(
+				dialect === 'sqljs'
+					? "The query runner isn't in a transaction!"
+					: 'The query runner is released!',
+			)
+		})
+
+		it("should throw when the query runner doesn't belong to the data source", async () => {
+			const queryRunner = new DataSource(
+				CONFIGS[dialect].typeORMDataSourceOptions,
+			).createQueryRunner()
+
+			expect(() =>
+				transactionFromQueryRunner(ctx.kysely, queryRunner),
+			).to.throw(
+				"The query runner doesn't belong to the Kysely instance's data source!",
+			)
+		})
+
 		it('should roll back to a savepoint in a controlled transaction', async () => {
 			const trx = await ctx.kysely.startTransaction().execute()
 
@@ -259,7 +416,7 @@ for (const dialect of [
 			await trxAfterSavepoint.rollbackToSavepoint('sp1').execute()
 			await trx.commit().execute()
 
-			const firstNames = await getFirstNames()
+			const firstNames = await getFirstNames(ctx.kysely)
 
 			expect(firstNames).to.include('Before')
 			expect(firstNames).to.not.include('After')
@@ -278,16 +435,13 @@ for (const dialect of [
 			await trxAfterSavepoint.releaseSavepoint('sp1').execute()
 			await trx.commit().execute()
 
-			expect(await getFirstNames()).to.include('After')
+			expect(await getFirstNames(ctx.kysely)).to.include('After')
 		})
-
-		async function getFirstNames(): Promise<(string | null)[]> {
-			const people = await ctx.kysely
-				.selectFrom('person')
-				.select('firstName')
-				.execute()
-
-			return people.map((person) => person.firstName)
-		}
 	})
+}
+
+async function getFirstNames(db: Kysely<Database>): Promise<(string | null)[]> {
+	const people = await db.selectFrom('person').select('firstName').execute()
+
+	return people.map((person) => person.firstName)
 }
