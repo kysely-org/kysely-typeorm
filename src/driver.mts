@@ -61,7 +61,7 @@ export class KyselyTypeORMDriver implements Driver {
 		compileQuery: QueryCompiler['compileQuery'],
 	): Promise<void> {
 		if (!this.#isMssql) {
-			await executeSavepointCommand(
+			await this.#executeSavepointCommand(
 				connection,
 				'release savepoint',
 				savepointName,
@@ -75,7 +75,7 @@ export class KyselyTypeORMDriver implements Driver {
 		savepointName: string,
 		compileQuery: QueryCompiler['compileQuery'],
 	): Promise<void> {
-		await executeSavepointCommand(
+		await this.#executeSavepointCommand(
 			connection,
 			this.#isMssql ? 'rollback transaction' : 'rollback to savepoint',
 			savepointName,
@@ -94,28 +94,28 @@ export class KyselyTypeORMDriver implements Driver {
 		savepointName: string,
 		compileQuery: QueryCompiler['compileQuery'],
 	): Promise<void> {
-		await executeSavepointCommand(
+		await this.#executeSavepointCommand(
 			connection,
 			this.#isMssql ? 'save transaction' : 'savepoint',
 			savepointName,
 			compileQuery,
 		)
 	}
-}
 
-async function executeSavepointCommand(
-	connection: DatabaseConnection,
-	command: string,
-	savepointName: string,
-	compileQuery: QueryCompiler['compileQuery'],
-): Promise<void> {
-	await connection.executeQuery(
-		compileQuery(
-			RawNode.createWithChildren([
-				RawNode.createWithSql(`${command} `),
-				IdentifierNode.create(savepointName),
-			]),
-			createQueryId(),
-		),
-	)
+	async #executeSavepointCommand(
+		connection: DatabaseConnection,
+		command: string,
+		savepointName: string,
+		compileQuery: QueryCompiler['compileQuery'],
+	): Promise<void> {
+		await connection.executeQuery(
+			compileQuery(
+				RawNode.createWithChildren([
+					RawNode.createWithSql(`${command} `),
+					IdentifierNode.create(savepointName),
+				]),
+				createQueryId(),
+			),
+		)
+	}
 }
