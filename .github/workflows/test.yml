@@ -74,6 +74,10 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Wait for MSSQL
+        run: exit "$(docker wait "$(docker compose ps -aq waitmssql)")"
+        timeout-minutes: 5
+
       - name: Test
         run: pnpm test
 
