@@ -241,10 +241,10 @@ export const kysely = new Kysely<Database>({
 
 Kysely and TypeORM can share a transaction, so you can migrate one piece of code at a time without giving up atomicity.
 
-Use `transactionFromQueryRunner` to run Kysely queries in a transaction started by TypeORM. The transaction is still owned by TypeORM, so commit, roll back and release the query runner as usual:
+Use `fromTypeORMQueryRunner` to run Kysely queries in a transaction started by TypeORM. The transaction is still owned by TypeORM, so commit, roll back and release the query runner as usual:
 
 ```ts
-import { transactionFromQueryRunner } from 'kysely-typeorm'
+import { fromTypeORMQueryRunner } from 'kysely-typeorm/transactions'
 import { kysely } from './kysely'
 import { dataSource } from './typeorm'
 
@@ -256,7 +256,7 @@ await queryRunner.startTransaction()
 try {
 	await queryRunner.manager.save(person)
 
-	const trx = transactionFromQueryRunner(kysely, queryRunner)
+	const trx = fromTypeORMQueryRunner(kysely, queryRunner)
 
 	await trx.insertInto('pet').values(pet).execute()
 
@@ -270,16 +270,16 @@ try {
 }
 ```
 
-Use `queryRunnerFromTransaction` to run TypeORM queries in a transaction started by Kysely. The transaction is still owned by Kysely, so don't commit, roll back or release the query runner, and don't use it after the transaction ends:
+Use `fromKyselyTransaction` to run TypeORM queries in a transaction started by Kysely. The transaction is still owned by Kysely, so don't commit, roll back or release the query runner, and don't use it after the transaction ends:
 
 ```ts
-import { queryRunnerFromTransaction } from 'kysely-typeorm'
+import { fromKyselyTransaction } from 'kysely-typeorm/transactions'
 import { kysely } from './kysely'
 
 await kysely.transaction().execute(async (trx) => {
 	await trx.insertInto('person').values(person).execute()
 
-	const queryRunner = await queryRunnerFromTransaction(trx)
+	const queryRunner = await fromKyselyTransaction(trx)
 
 	await queryRunner.manager.save(pet)
 })

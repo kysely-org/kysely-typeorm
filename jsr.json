@@ -4,7 +4,8 @@
 	"version": "0.3.0",
 	"license": "MIT",
 	"exports": {
-		".": "./src/index.mts"
+		".": "./src/index.mts",
+		"./transactions": "./src/transactions.mts"
 	},
 	"publish": {
 		"include": ["LICENSE", "README.md", "src/**/*.mts"]
