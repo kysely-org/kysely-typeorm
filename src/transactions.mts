@@ -1,7 +1,7 @@
 import { type Kysely, SingleConnectionProvider, Transaction } from 'kysely'
 import type { QueryRunner } from 'typeorm'
 
-import { KyselyTypeORMConnection } from './connection.mjs'
+import { KyselyTypeORMConnection, QUERY_RUNNER } from './connection.mjs'
 import { KyselyTypeORMDialect } from './dialect.mjs'
 import { DIALECT_CONFIGS } from './dialect-configs.mjs'
 
@@ -105,5 +105,5 @@ export async function queryRunnerFromTransaction<DB>(
 		throw new Error('The transaction is not using KyselyTypeORMDialect!')
 	}
 
-	return connection.queryRunner
+	return connection[QUERY_RUNNER]
 }
