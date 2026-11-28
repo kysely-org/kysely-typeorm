@@ -24,8 +24,8 @@ await Promise.all([
 	writeFile(
 		readmePath,
 		readmeContent.replace(
-			/([^\d]?)\d{1,2}\.\d{1,2}\.\d{1,2}(-rc\.\d+)?([^\d]?)/g,
-			`$1${version}$3`,
+			/(socket\.dev\/npm\/package\/[^)\s]+?\/)\d+\.\d+\.\d+(-(beta|rc)\.\d+)?/g,
+			`$1${version}`,
 		),
 	),
 ])

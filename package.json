@@ -39,7 +39,7 @@
     "start": "tsdown --watch",
     "test": "vitest",
     "typecheck": "tsc --noEmit",
-    "version": "pnpm script:align-versions && git add ."
+    "version": "pnpm script:align-versions && biome format --write && git add ."
   },
   "peerDependencies": {
     "kysely": "^0.29",
