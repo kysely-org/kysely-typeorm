@@ -9,6 +9,7 @@ import type {
 } from 'kysely'
 
 import type { KyselyTypeORMDialectConfig } from './config.mjs'
+import { DIALECT_CONFIGS } from './dialect-configs.mjs'
 import { KyselyTypeORMDriver } from './driver.mjs'
 import { assertSupportedDialect } from './supported-dialects.mjs'
 
@@ -21,7 +22,11 @@ export class KyselyTypeORMDialect implements Dialect {
 	}
 
 	createAdapter(): DialectAdapter {
-		return this.#config.kyselySubDialect.createAdapter()
+		const adapter = this.#config.kyselySubDialect.createAdapter()
+
+		DIALECT_CONFIGS.set(adapter, this.#config)
+
+		return adapter
 	}
 
 	createDriver(): Driver {

@@ -16,6 +16,10 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 		this.#queryRunner = queryRunner
 	}
 
+	get queryRunner(): QueryRunner {
+		return this.#queryRunner
+	}
+
 	async beginTransaction(settings: TransactionSettings): Promise<void> {
 		const { isolationLevel: kyselyIsolationLevel } = settings
 

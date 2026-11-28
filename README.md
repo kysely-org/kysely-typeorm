@@ -236,3 +236,51 @@ export const kysely = new Kysely<Database>({
 	plugins: [new CamelCasePlugin()], // optional
 })
 ```
+
+### Transactions
+
+Kysely and TypeORM can share a transaction, so you can migrate one piece of code at a time without giving up atomicity.
+
+Use `transactionFromQueryRunner` to run Kysely queries in a transaction started by TypeORM. The transaction is still owned by TypeORM, so commit, roll back and release the query runner as usual:
+
+```ts
+import { transactionFromQueryRunner } from 'kysely-typeorm'
+import { kysely } from './kysely'
+import { dataSource } from './typeorm'
+
+const queryRunner = dataSource.createQueryRunner()
+
+await queryRunner.connect()
+await queryRunner.startTransaction()
+
+try {
+	await queryRunner.manager.save(person)
+
+	const trx = transactionFromQueryRunner(kysely, queryRunner)
+
+	await trx.insertInto('pet').values(pet).execute()
+
+	await queryRunner.commitTransaction()
+} catch (error) {
+	await queryRunner.rollbackTransaction()
+
+	throw error
+} finally {
+	await queryRunner.release()
+}
+```
+
+Use `queryRunnerFromTransaction` to run TypeORM queries in a transaction started by Kysely. The transaction is still owned by Kysely, so don't commit, roll back or release the query runner, and don't use it after the transaction ends:
+
+```ts
+import { queryRunnerFromTransaction } from 'kysely-typeorm'
+import { kysely } from './kysely'
+
+await kysely.transaction().execute(async (trx) => {
+	await trx.insertInto('person').values(person).execute()
+
+	const queryRunner = await queryRunnerFromTransaction(trx)
+
+	await queryRunner.manager.save(pet)
+})
+```
