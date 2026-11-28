@@ -3,8 +3,29 @@ name: checks
 on:
   push:
     branches: [main]
+    paths:
+      - '**/*'
+      - '!.github/workflows/*.yml'
+      - '.github/workflows/check.yml'
+      - '!.github/dependabot.yml'
+      - '!assets/**'
+      - '!.node-version'
+      - '!.nvmrc'
+      - '!*.md'
+      - '!LICENSE'
+      - '!zizmor.yml'
   pull_request:
-    branches: [main]
+    paths:
+      - '**/*'
+      - '!.github/workflows/*.yml'
+      - '.github/workflows/check.yml'
+      - '!.github/dependabot.yml'
+      - '!assets/**'
+      - '!.node-version'
+      - '!.nvmrc'
+      - '!*.md'
+      - '!LICENSE'
+      - '!zizmor.yml'
 
 permissions: {}
 
@@ -14,27 +35,37 @@ jobs:
       cancel-in-progress: ${{ github.ref_name != 'main' }}
       group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
 
-    name: Checks
-
+    name: Lint, typecheck & build
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           cache: true
 
-      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+      - name: Use Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: lts/*
 
-      - run: pnpm i
+      - name: Install dependencies
+        run: pnpm install
 
-      - run: pnpm lint
+      - name: Biome
+        run: pnpm lint
 
-      - run: pnpm typecheck
+      - name: Typecheck
+        run: pnpm typecheck
 
-      - run: pnpm build
+      - name: Build
+        run: pnpm build
