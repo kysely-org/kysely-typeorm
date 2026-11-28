@@ -1,12 +1,12 @@
 import { type Kysely, SingleConnectionProvider, Transaction } from 'kysely'
 import type { QueryRunner } from 'typeorm'
 
+import { KyselyTypeORMAdapter, PRIVATE_GET_CONFIG_METHOD } from './adapter.mjs'
 import {
 	KyselyTypeORMConnection,
 	PRIVATE_GET_QUERY_RUNNER_METHOD,
 } from './connection.mjs'
 import { KyselyTypeORMDialect } from './dialect.mjs'
-import { DIALECT_CONFIGS } from './dialect-configs.mjs'
 
 /**
  * Creates a Kysely {@link Transaction} that runs its queries in the transaction
@@ -44,11 +44,13 @@ export function transactionFromQueryRunner<DB>(
 ): Transaction<DB> {
 	const executor = db.getExecutor()
 
-	const config = DIALECT_CONFIGS.get(executor.adapter)
+	const { adapter } = executor
 
-	if (!config) {
+	if (!(adapter instanceof KyselyTypeORMAdapter)) {
 		throw new Error('The Kysely instance is not using KyselyTypeORMDialect!')
 	}
+
+	const config = adapter[PRIVATE_GET_CONFIG_METHOD]()
 
 	if (queryRunner.dataSource !== config.typeORMDataSource) {
 		throw new Error(
