@@ -2,10 +2,7 @@ import { type Kysely, SingleConnectionProvider, Transaction } from 'kysely'
 import type { QueryRunner } from 'typeorm'
 
 import { getDialectConfig } from './adapter.mjs'
-import {
-	KyselyTypeORMConnection,
-	PRIVATE_GET_QUERY_RUNNER_METHOD,
-} from './connection.mjs'
+import { getQueryRunner, KyselyTypeORMConnection } from './connection.mjs'
 import { KyselyTypeORMDialect } from './dialect.mjs'
 
 /**
@@ -104,9 +101,11 @@ export async function queryRunnerFromTransaction<DB>(
 		.getExecutor()
 		.provideConnection(async (connection) => connection)
 
-	if (!(connection instanceof KyselyTypeORMConnection)) {
+	const queryRunner = getQueryRunner(connection)
+
+	if (!queryRunner) {
 		throw new Error('The transaction is not using KyselyTypeORMDialect!')
 	}
 
-	return connection[PRIVATE_GET_QUERY_RUNNER_METHOD]()
+	return queryRunner
 }
