@@ -5,23 +5,23 @@ on:
     branches: [main]
   pull_request:
     paths:
-      - '**/*'
-      - '!.github/workflows/*.yml'
-      - '.github/workflows/preview.yml'
-      - '!.github/dependabot.yml'
-      - '!assets/**'
-      - '!tests/**'
-      - '!.node-version'
-      - '!.nvmrc'
-      - '!biome.*'
-      - '!*.md'
-      - '!deno.*'
-      - '!docker-compose.yml'
-      - '!jsr.*'
-      - '!vitest.*'
-      - '!tsconfig.*'
-      - '!LICENSE'
-      - '!zizmor.yml'
+      - "**/*"
+      - "!.github/workflows/*.yml"
+      - ".github/workflows/preview.yml"
+      - "!.github/dependabot.yml"
+      - "!assets/**"
+      - "!tests/**"
+      - "!.node-version"
+      - "!.nvmrc"
+      - "!biome.*"
+      - "!*.md"
+      - "!deno.*"
+      - "!docker-compose.yml"
+      - "!jsr.*"
+      - "!vitest.*"
+      - "!tsconfig.*"
+      - "!LICENSE"
+      - "!zizmor.yml"
 
 permissions: {}
 

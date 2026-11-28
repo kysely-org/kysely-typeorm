@@ -26,50 +26,48 @@ That's it. That's the pledge.
 ~~* Being respectful of differing opinions, viewpoints, and experiences~~
 ~~* Giving and gracefully accepting constructive feedback~~
 ~~* Accepting responsibility and apologizing to those affected by our mistakes,~~
-  ~~and learning from the experience~~
+~~and learning from the experience~~
 ~~* Focusing on what is best not just for us as individuals, but for the~~
-  ~~overall community~~
+~~overall community~~
 
 ~~Examples of unacceptable behavior include:~~
 
 ~~* The use of sexualized language or imagery, and sexual attention or~~
-  ~~advances of any kind~~
+~~advances of any kind~~
 ~~* Trolling, insulting or derogatory comments, and personal or political attacks~~
 ~~* Public or private harassment~~
 ~~* Publishing others' private information, such as a physical or email~~
-  ~~address, without their explicit permission~~
+~~address, without their explicit permission~~
 ~~* Other conduct which could reasonably be considered inappropriate in a~~
-  ~~professional setting~~
+~~professional setting~~
 
 Don't be an asshole.
 You are not entitled to other people's time, energy, or attention.
 
 Examples of being an asshole or entitled include:
 
-* Probably not the best idea to come in complaining and not having minimal respect to develop some basic sentences.
+- Probably not the best idea to come in complaining and not having minimal respect to develop some basic sentences.
   > what is the migration_lock ?? why we have this in the database - https://github.com/kysely-org/kysely/issues/973
-* Probably not the best idea to attack the maintainer after he answered succinctly (out of character) for whatever reason (context switch? busy?).
+- Probably not the best idea to attack the maintainer after he answered succinctly (out of character) for whatever reason (context switch? busy?).
   > You got any more of them there examples buster? - https://github.com/kysely-org/kysely/issues/677#issuecomment-2019876074
-* Probably not the best idea to come in all yelling and demanding stuff.
+- Probably not the best idea to come in all yelling and demanding stuff.
   > NO documentation about error handling!!!!
   > I am really confused that the docs doesnt have anything about error handling
   > this is a mandataory things to add!! - https://github.com/kysely-org/kysely/issues/1217
-* Probably not the best idea to tone police the maintainer after he spent time explaining library philosophy, and to publicly refuse to contribute something you demanded.
+- Probably not the best idea to tone police the maintainer after he spent time explaining library philosophy, and to publicly refuse to contribute something you demanded.
   > I'm sorry fella but with your tone I really don't feel like it. Good luck - https://github.com/kysely-org/kysely/issues/709#issuecomment-1727617260
-* Probably not the best idea to question the maintainer's decisions after properly answering your question, and to be entitled for JavaScript skill issue help after the issue is closed.
+- Probably not the best idea to question the maintainer's decisions after properly answering your question, and to be entitled for JavaScript skill issue help after the issue is closed.
   > I don't understand your answer and closing the issue. - https://github.com/kysely-org/kysely/issues/527#issuecomment-1577383794
-* Probably not the best idea to jump into closed issues and be entitled to other people's efforts.
+- Probably not the best idea to jump into closed issues and be entitled to other people's efforts.
   > why on earth there is no mention of this in the documentation? - https://github.com/kysely-org/kysely/issues/649#issuecomment-2430854835
-* Probably not the best idea to not search existing issues, and then ask the maintainer to spend time doing it.
+- Probably not the best idea to not search existing issues, and then ask the maintainer to spend time doing it.
   > could you please provide numbers of duplicated issues to explore the topic? - https://github.com/kysely-org/kysely/issues/762#issuecomment-1801951960
-* Probably not the best idea to sarcastically suggest the maintainer is not helpful while using his hard work for free.
+- Probably not the best idea to sarcastically suggest the maintainer is not helpful while using his hard work for free.
   > Most helpful man in the world - https://github.com/kysely-org/kysely/issues/762#issuecomment-2404599281
-* Probably not the best idea to side with the asshole/entitled by upvoting them or downvoting us.
+- Probably not the best idea to side with the asshole/entitled by upvoting them or downvoting us.
 
   ![image](https://github.com/user-attachments/assets/ca6efd57-d8db-428a-a274-7b45b380887f)
   ![image](https://github.com/user-attachments/assets/62356fa3-7cea-4b82-9967-d56c76f0beee)
-
-
 
 ## Enforcement Responsibilities
 
@@ -87,7 +85,7 @@ We are here in our free time. We are not getting paid to serve and please you.
 
 We will not tolerate assholes or entitled behavior.
 
-We are capable of banning you from the GitHub organization, Discord server, or any 
+We are capable of banning you from the GitHub organization, Discord server, or any
 other community space we manage. Don't make us do it.
 
 ## Scope
@@ -98,7 +96,7 @@ other community space we manage. Don't make us do it.
 ~~posting via an official social media account, or acting as an appointed~~
 ~~representative at an online or offline event.~~
 
-Relevant to all repositories in the Kysely GitHub organization, the Kysely Discord 
+Relevant to all repositories in the Kysely GitHub organization, the Kysely Discord
 server, and any other community space managed by Kysely.
 
 ## Enforcement
@@ -132,7 +130,7 @@ Someone being an asshole or entitled.
 ~~clarity around the nature of the violation and an explanation of why the~~
 ~~behavior was inappropriate. A public apology may be requested.~~
 
-We might return the favor (we're not perfect), ignore you, edit/close/lock/delete 
+We might return the favor (we're not perfect), ignore you, edit/close/lock/delete
 your post/comment, or ban you. There is no strike system.
 
 ~~### 2. Warning~~
