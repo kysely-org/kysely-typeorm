@@ -92,8 +92,9 @@ export function fromTypeORMQueryRunner<DB>(
  * })
  * ```
  */
-export async function fromKyselyTransaction<DB>(
-	trx: Transaction<DB>,
+export async function fromKyselyTransaction(
+	// biome-ignore lint/suspicious/noExplicitAny: this is fine.
+	trx: Transaction<any>,
 ): Promise<QueryRunner> {
 	if (!trx.isTransaction) {
 		throw new Error('Expected a Kysely transaction!')
