@@ -1,5 +1,4 @@
 import {
-	AbortedTransactionError,
 	DeleteResult,
 	type InsertResult,
 	type Kysely,
@@ -30,6 +29,9 @@ import {
 	type TestContext,
 	type TestedDialect,
 } from './test-setup.mjs'
+
+const SETTLED_ERROR_MESSAGE =
+	'The transaction was already committed or rolled back outside of Kysely!'
 
 for (const dialect of [
 	'mssql',
@@ -383,7 +385,7 @@ for (const dialect of [
 					await queryRunner[method]()
 
 					await expect(getFirstNames(trx)).rejects.toThrow(
-						AbortedTransactionError,
+						SETTLED_ERROR_MESSAGE,
 					)
 				} finally {
 					await queryRunner.release()
@@ -402,7 +404,7 @@ for (const dialect of [
 
 						await getFirstNames(trx)
 					}),
-				).rejects.toThrow(AbortedTransactionError)
+				).rejects.toThrow(SETTLED_ERROR_MESSAGE)
 
 				const firstNames = await getFirstNames(ctx.kysely)
 
@@ -419,10 +421,12 @@ for (const dialect of [
 				await (await queryRunnerFromTransaction(trx))[method]()
 
 				await expect(trx.commit().execute()).rejects.toThrow(
-					AbortedTransactionError,
+					SETTLED_ERROR_MESSAGE,
 				)
 
-				expect(trx.isRolledBack).to.equal(true)
+				await expect(trx.rollback().execute()).rejects.toThrow(
+					SETTLED_ERROR_MESSAGE,
+				)
 			})
 		}
 

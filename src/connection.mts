@@ -1,9 +1,8 @@
-import {
-	AbortedTransactionError,
-	type CompiledQuery,
-	type DatabaseConnection,
-	type QueryResult,
-	type TransactionSettings,
+import type {
+	CompiledQuery,
+	DatabaseConnection,
+	QueryResult,
+	TransactionSettings,
 } from 'kysely'
 import type { QueryRunner } from 'typeorm'
 
@@ -39,7 +38,7 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 	}
 
 	async commitTransaction(): Promise<void> {
-		this.#assertTransactionNotEnded()
+		this.#assertTransactionNotSettled()
 
 		await this.#queryRunner.commitTransaction()
 
@@ -54,7 +53,7 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 
 	async rollbackTransaction(): Promise<void> {
 		try {
-			this.#assertTransactionNotEnded()
+			this.#assertTransactionNotSettled()
 
 			await this.#queryRunner.rollbackTransaction()
 		} finally {
@@ -65,7 +64,7 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 	async executeQuery<R>(
 		compiledQuery: CompiledQuery<unknown>,
 	): Promise<QueryResult<R>> {
-		this.#assertTransactionNotEnded()
+		this.#assertTransactionNotSettled()
 
 		const result = await this.#queryRunner.query(
 			compiledQuery.sql,
@@ -98,7 +97,7 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 	async *streamQuery<R>(
 		compiledQuery: CompiledQuery<unknown>,
 	): AsyncIterableIterator<QueryResult<R>> {
-		this.#assertTransactionNotEnded()
+		this.#assertTransactionNotSettled()
 
 		for await (const row of await this.#queryRunner.stream(compiledQuery.sql, [
 			...compiledQuery.parameters,
@@ -107,12 +106,14 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 		}
 	}
 
-	#assertTransactionNotEnded(): void {
+	#assertTransactionNotSettled(): void {
 		if (
 			this.#isInTransaction &&
 			(this.#queryRunner.isReleased || !this.#queryRunner.isTransactionActive)
 		) {
-			throw new AbortedTransactionError()
+			throw new Error(
+				'The transaction was already committed or rolled back outside of Kysely!',
+			)
 		}
 	}
 
