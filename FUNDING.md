@@ -19,7 +19,6 @@ We do not accept donations.
 
 - Kysely is escapism for us. We don't want it to feel like another job.
 
-
 Instead of donating to us, we encourage you to support meaningful causes or other open-source projects in need of funding.
 
 Thank you for supporting Kysely through your usage, contributions, and feedback.

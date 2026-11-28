@@ -4,28 +4,28 @@ on:
   push:
     branches: [main]
     paths:
-      - '**/*'
-      - '!.github/workflows/*.yml'
-      - '.github/workflows/check.yml'
-      - '!.github/dependabot.yml'
-      - '!assets/**'
-      - '!.node-version'
-      - '!.nvmrc'
-      - '!*.md'
-      - '!LICENSE'
-      - '!zizmor.yml'
+      - "**/*"
+      - "!.github/workflows/*.yml"
+      - ".github/workflows/check.yml"
+      - "!.github/dependabot.yml"
+      - "!assets/**"
+      - "!.node-version"
+      - "!.nvmrc"
+      - "!*.md"
+      - "!LICENSE"
+      - "!zizmor.yml"
   pull_request:
     paths:
-      - '**/*'
-      - '!.github/workflows/*.yml'
-      - '.github/workflows/check.yml'
-      - '!.github/dependabot.yml'
-      - '!assets/**'
-      - '!.node-version'
-      - '!.nvmrc'
-      - '!*.md'
-      - '!LICENSE'
-      - '!zizmor.yml'
+      - "**/*"
+      - "!.github/workflows/*.yml"
+      - ".github/workflows/check.yml"
+      - "!.github/dependabot.yml"
+      - "!assets/**"
+      - "!.node-version"
+      - "!.nvmrc"
+      - "!*.md"
+      - "!LICENSE"
+      - "!zizmor.yml"
 
 permissions: {}
 

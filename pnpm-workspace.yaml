@@ -1,8 +1,3 @@
-allowBuilds:
-  "@biomejs/biome@1.9.4": true
-  better-sqlite3@12.10.0: true
-  esbuild@0.27.7: true
-
 # Deduplicate peer dependencies.
 # see: https://github.com/pnpm/pnpm/issues/11070
 dedupePeers: true
@@ -19,12 +14,6 @@ ignoreWorkspaceRootCheck: true
 # versions match `minimumReleaseAge` range (default is 1 day).
 # https://pnpm.io/settings#minimumreleaseagestrict
 minimumReleaseAgeStrict: true
-
-overrides:
-  # https://github.com/advisories/GHSA-4w7w-66w2-5vf9
-  # https://github.com/advisories/GHSA-p9ff-h696-f583
-  # https://github.com/advisories/GHSA-v2wj-q39q-566r
-  vite@>=7.0.0 <7.3.2: 7.3.2
 
 # how versions get prefixed in `package.json`.
 # https://pnpm.io/settings#saveprefix

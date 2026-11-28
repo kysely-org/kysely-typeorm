@@ -8,7 +8,7 @@ You're awesome! 🤗
 
 ## 📢 By Spreading the Word
 
-If you like what we're building here, please: 
+If you like what we're building here, please:
 
 1. Tell your friends, co-workers, family, neighbors, followers, agent markdowns, etc.
 1. Speak about it in meetups and conferences. (if you need help with the presentation, please ask on Discord!).
@@ -28,19 +28,19 @@ More people using Kysely eventually means:
 
 ## 🤝 By Helping People in Issues or on Discord
 
-We need all the help we can get with supporting the community, answering questions, triaging! 
+We need all the help we can get with supporting the community, answering questions, triaging!
 
-If you've been using the library for a while, or know a thing or two about SQL, and specific databases, don't 
+If you've been using the library for a while, or know a thing or two about SQL, and specific databases, don't
 be shy about it!
 
 ## 🐛 By Submitting Issues (Bugs, Enhancement Ideas, Questions) or Opening threads on Discord
 
 Please use search and make sure an existing **open** issue or thread doesn't exist before submitting. If an existing
 issue is only somewhat relevant, please submit a new issue and reference the old one instead of commenting
-on the existing one. Let us label your new issue as `duplicate` if it is the same thing - it's fine! If it's not 
+on the existing one. Let us label your new issue as `duplicate` if it is the same thing - it's fine! If it's not
 the same thing and you commented on another issue, it makes it harder to track on our end.
 
-If possible/relevant, please provide a [playground link](https://play.kysely.dev), Stackblitz OR a public git repository that 
+If possible/relevant, please provide a [playground link](https://play.kysely.dev), Stackblitz OR a public git repository that
 reproduces the issue.
 
 Please provide the exact error/warning texts you're getting. "this doesn't work" or "this throws an error"
@@ -54,18 +54,18 @@ Please write in your own human voice. LLM-generated walls of text hide the actua
 
 ### 📘 Documentation Code Contributions
 
-Pull requests are always welcome! 
+Pull requests are always welcome!
 
 The [kysely.dev](https://kysely.dev) application is located @ [/site](https://github.com/kysely-org/kysely/tree/master/site).
 
 It is a pretty standard [docusaurus](https://docusaurus.io/) application.
 
-The code examples are extracted, using a custom script (see `"script:generate-site-examples"` @ [package.json](https://github.com/kysely-org/kysely/blob/master/package.json)), 
+The code examples are extracted, using a custom script (see `"script:generate-site-examples"` @ [package.json](https://github.com/kysely-org/kysely/blob/master/package.json)),
 and custom annotations, from [JSDocs](https://jsdoc.app/) comments in the source code @ [/src](https://github.com/kysely-org/kysely/tree/master/src).
 If you need to change an existing code example, please do so in the source code AND then run the script.
 _TODO: explain how to add a new code example._
 
-If it is a big change (lots of lines of code OR files involved), please get a conversation going on an issue or on 
+If it is a big change (lots of lines of code OR files involved), please get a conversation going on an issue or on
 Discord before starting work on it.
 
 ### 🧙 Implementation Code Contributions (Bugfixes, Enhancements [Existing or New Features])
@@ -101,14 +101,14 @@ Here is the gist of it:
          to be assigned to the issue in the comments OR on Discord.
       1. If the assignment is not stale, it's OK to ask the assignee if they'll be willing to pair up.
    1. If there is no PR linked to it and no assignee, ask to be assigned to it in the comments OR on Discord.
-   
+
 _\* an issue that was reviewed by the maintainers and would be nice to get a pull request for from the community._
 
 _\** an issue that was reviewed by the maintainers and would be a nice opportunity to onboard an open-source newbie
   into the codebase._
 
 Once you're assigned to an issue, you can start working on your code changes. It's best to ask questions
-in the issue or on Discord as early as possible, and even share your progress with the maintainers and community via a 
+in the issue or on Discord as early as possible, and even share your progress with the maintainers and community via a
 draft (WIP) pull request.
 
 We will close surprise pull requests that are not related to an existing issue or the pull request submitter is not
@@ -122,34 +122,33 @@ Please write in your own human voice. LLM-generated walls of text in PR descript
 
 #### Style/Design Philosophy
 
-* Kysely should have zero dependencies.
+- Kysely should have zero dependencies.
 
-* Kysely should work in all JavaScript environments (node.js, deno & modern browsers), 
-even though the main focus is node.js.
+- Kysely should work in all JavaScript environments (node.js, deno & modern browsers),
+  even though the main focus is node.js.
 
-* Everything is immutable.
+- Everything is immutable.
 
-* The API should be as close to writing raw SQL as possible while still providing 
-type safety.
+- The API should be as close to writing raw SQL as possible while still providing
+  type safety.
 
-* Everything outside of dialect implementations is dialect-agnostic.
+- Everything outside of dialect implementations is dialect-agnostic.
 
-* Everything is tested.
-
-    * Functionality - No mocks. Everything is tested against real database instances.
+- Everything is tested.
+  - Functionality - No mocks. Everything is tested against real database instances.
     No partial testing. If a sql "thing" is supported by some databases, test it
     against all of them.
 
-    * Types - We're a type-safe package, you get the idea.
+  - Types - We're a type-safe package, you get the idea.
 
-* Everything consumer-facing should be documented.
+- Everything consumer-facing should be documented.
 
-* Everything is type-safe. Things that cannot be implemented in a way that is safe 
-for all cases, are best left for consumers to implement.
+- Everything is type-safe. Things that cannot be implemented in a way that is safe
+  for all cases, are best left for consumers to implement.
 
-* Most features should have escape hatches.
+- Most features should have escape hatches.
 
-* Less is more.
+- Less is more.
 
 #### Getting Started
 
@@ -171,8 +170,8 @@ for all cases, are best left for consumers to implement.
 
 1. create a branch (we don't care about naming).
 
-1. create a draft pull request. link the relevant issue by referring to it in the 
-PR's description. E.g. `closes #123` will link the PR to issue/pull request #123.
+1. create a draft pull request. link the relevant issue by referring to it in the
+   PR's description. E.g. `closes #123` will link the PR to issue/pull request #123.
 
 1. implement your changes.
 
