@@ -284,3 +284,5 @@ await kysely.transaction().execute(async (trx) => {
 	await queryRunner.manager.save(pet)
 })
 ```
+
+Once TypeORM commits or rolls back a shared transaction, every Kysely query, commit or rollback in it throws an `AbortedTransactionError`.

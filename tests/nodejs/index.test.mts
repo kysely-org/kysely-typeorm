@@ -1,4 +1,5 @@
 import {
+	AbortedTransactionError,
 	DeleteResult,
 	type InsertResult,
 	type Kysely,
@@ -365,6 +366,65 @@ for (const dialect of [
 				DEFAULT_DATA_SET.length,
 			)
 		})
+
+		for (const method of [
+			'commitTransaction',
+			'rollbackTransaction',
+		] as const) {
+			it(`should abort the transaction when typeorm calls ${method} on its query runner`, async () => {
+				const queryRunner = ctx.typeORMDataSource.createQueryRunner()
+
+				await queryRunner.connect()
+				await queryRunner.startTransaction()
+
+				try {
+					const trx = transactionFromQueryRunner(ctx.kysely, queryRunner)
+
+					await queryRunner[method]()
+
+					await expect(getFirstNames(trx)).rejects.toThrow(
+						AbortedTransactionError,
+					)
+				} finally {
+					await queryRunner.release()
+				}
+			})
+
+			it(`should abort the transaction when typeorm calls ${method} on the transaction's query runner`, async () => {
+				await expect(
+					ctx.kysely.transaction().execute(async (trx) => {
+						await trx
+							.insertInto('person')
+							.values({ firstName: 'Kysely', gender: 'other' })
+							.execute()
+
+						await (await queryRunnerFromTransaction(trx))[method]()
+
+						await getFirstNames(trx)
+					}),
+				).rejects.toThrow(AbortedTransactionError)
+
+				const firstNames = await getFirstNames(ctx.kysely)
+
+				if (method === 'commitTransaction') {
+					expect(firstNames).to.include('Kysely')
+				} else {
+					expect(firstNames).to.have.lengthOf(DEFAULT_DATA_SET.length)
+				}
+			})
+
+			it(`should abort the controlled transaction when typeorm calls ${method} on its query runner`, async () => {
+				const trx = await ctx.kysely.startTransaction().execute()
+
+				await (await queryRunnerFromTransaction(trx))[method]()
+
+				await expect(trx.commit().execute()).rejects.toThrow(
+					AbortedTransactionError,
+				)
+
+				expect(trx.isRolledBack).to.equal(true)
+			})
+		}
 
 		it('should throw when the query runner is not in a transaction', async () => {
 			const queryRunner = ctx.typeORMDataSource.createQueryRunner()

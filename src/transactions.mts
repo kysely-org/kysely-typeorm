@@ -68,7 +68,9 @@ export function transactionFromQueryRunner<DB>(
 		dialect,
 		driver: dialect.createDriver(),
 		executor: executor.withConnectionProvider(
-			new SingleConnectionProvider(new KyselyTypeORMConnection(queryRunner)),
+			new SingleConnectionProvider(
+				new KyselyTypeORMConnection(queryRunner, true),
+			),
 		),
 	})
 }

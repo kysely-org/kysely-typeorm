@@ -1,8 +1,9 @@
-import type {
-	CompiledQuery,
-	DatabaseConnection,
-	QueryResult,
-	TransactionSettings,
+import {
+	AbortedTransactionError,
+	type CompiledQuery,
+	type DatabaseConnection,
+	type QueryResult,
+	type TransactionSettings,
 } from 'kysely'
 import type { QueryRunner } from 'typeorm'
 
@@ -12,9 +13,11 @@ import { isObject } from './type-utils.mjs'
 const PRIVATE_GET_QUERY_RUNNER_METHOD: unique symbol = Symbol()
 
 export class KyselyTypeORMConnection implements DatabaseConnection {
+	#isInTransaction: boolean
 	readonly #queryRunner: QueryRunner
 
-	constructor(queryRunner: QueryRunner) {
+	constructor(queryRunner: QueryRunner, isInTransaction = false) {
+		this.#isInTransaction = isInTransaction
 		this.#queryRunner = queryRunner
 	}
 
@@ -31,23 +34,39 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 		}
 
 		await this.#queryRunner.startTransaction(isolationLevel)
+
+		this.#isInTransaction = true
 	}
 
 	async commitTransaction(): Promise<void> {
+		this.#assertTransactionNotEnded()
+
 		await this.#queryRunner.commitTransaction()
+
+		this.#isInTransaction = false
 	}
 
 	async release(): Promise<void> {
+		this.#isInTransaction = false
+
 		await this.#queryRunner.release()
 	}
 
 	async rollbackTransaction(): Promise<void> {
-		await this.#queryRunner.rollbackTransaction()
+		try {
+			this.#assertTransactionNotEnded()
+
+			await this.#queryRunner.rollbackTransaction()
+		} finally {
+			this.#isInTransaction = false
+		}
 	}
 
 	async executeQuery<R>(
 		compiledQuery: CompiledQuery<unknown>,
 	): Promise<QueryResult<R>> {
+		this.#assertTransactionNotEnded()
+
 		const result = await this.#queryRunner.query(
 			compiledQuery.sql,
 			[...compiledQuery.parameters],
@@ -79,10 +98,21 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 	async *streamQuery<R>(
 		compiledQuery: CompiledQuery<unknown>,
 	): AsyncIterableIterator<QueryResult<R>> {
+		this.#assertTransactionNotEnded()
+
 		for await (const row of await this.#queryRunner.stream(compiledQuery.sql, [
 			...compiledQuery.parameters,
 		])) {
 			yield { rows: [row] }
+		}
+	}
+
+	#assertTransactionNotEnded(): void {
+		if (
+			this.#isInTransaction &&
+			(this.#queryRunner.isReleased || !this.#queryRunner.isTransactionActive)
+		) {
+			throw new AbortedTransactionError()
 		}
 	}
 
