@@ -378,7 +378,7 @@ for (const dialect of [
 				dialect: new KyselyTypeORMDialect({
 					kyselySubDialect: CONFIGS[dialect].kyselySubDialect,
 					typeORMDataSource: ctx.typeORMDataSource,
-					typeORMEventSubscriber: EventSubscriber,
+					TypeORMEventSubscriber: EventSubscriber,
 				}),
 				plugins: PLUGINS,
 			})

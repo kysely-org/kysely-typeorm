@@ -10,7 +10,7 @@ export interface KyselyTypeORMDialectConfig {
 	 * When given, Kysely tells apart a shared transaction that TypeORM committed
 	 * from one it rolled back. See the README's Transactions section.
 	 */
-	typeORMEventSubscriber?: typeof EventSubscriber
+	TypeORMEventSubscriber?: typeof EventSubscriber
 }
 
 export type KyselySubDialect = Omit<Dialect, 'createDriver'>

@@ -295,6 +295,6 @@ import { EventSubscriber } from 'typeorm'
 new KyselyTypeORMDialect({
 	kyselySubDialect,
 	typeORMDataSource: dataSource,
-	typeORMEventSubscriber: EventSubscriber,
+	TypeORMEventSubscriber: EventSubscriber,
 })
 ```

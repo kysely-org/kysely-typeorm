@@ -26,14 +26,14 @@ let isSubscriberDecorated = false
 export function subscribeToTransactionEvents(
 	config: KyselyTypeORMDialectConfig,
 ): void {
-	const { typeORMDataSource: dataSource, typeORMEventSubscriber } = config
+	const { typeORMDataSource: dataSource, TypeORMEventSubscriber } = config
 
-	if (!typeORMEventSubscriber) {
+	if (!TypeORMEventSubscriber) {
 		return
 	}
 
 	if (!isSubscriberDecorated) {
-		typeORMEventSubscriber()(KyselyTypeORMTransactionSubscriber)
+		TypeORMEventSubscriber()(KyselyTypeORMTransactionSubscriber)
 		isSubscriberDecorated = true
 	}
 
