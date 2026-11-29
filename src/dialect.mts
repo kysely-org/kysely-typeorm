@@ -12,6 +12,7 @@ import { createKyselyTypeORMAdapter } from './adapter.mjs'
 import type { KyselyTypeORMDialectConfig } from './config.mjs'
 import { KyselyTypeORMDriver } from './driver.mjs'
 import { assertSupportedDialect } from './supported-dialects.mjs'
+import { subscribeToTransactionEvents } from './transaction-events.mjs'
 
 export class KyselyTypeORMDialect implements Dialect {
 	readonly #config: KyselyTypeORMDialectConfig
@@ -19,6 +20,7 @@ export class KyselyTypeORMDialect implements Dialect {
 	constructor(config: KyselyTypeORMDialectConfig) {
 		assertSupportedDialect(config.typeORMDataSource.options.type)
 		this.#config = config
+		subscribeToTransactionEvents(config)
 	}
 
 	createAdapter(): DialectAdapter {
