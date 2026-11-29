@@ -286,3 +286,15 @@ await kysely.transaction().execute(async (trx) => {
 ```
 
 Once TypeORM commits or rolls back a shared transaction, every Kysely query, commit or rollback in it throws instead of reaching the query runner.
+
+To know whether TypeORM committed or rolled back, pass TypeORM's `EventSubscriber` decorator to the dialect. Kysely then registers a subscriber in the data source's `subscribers` option, so it survives a re-initialization, and throws Kysely's `AbortedTransactionError` when TypeORM rolled back:
+
+```ts
+import { EventSubscriber } from 'typeorm'
+
+new KyselyTypeORMDialect({
+	kyselySubDialect,
+	typeORMDataSource: dataSource,
+	typeORMEventSubscriber: EventSubscriber,
+})
+```

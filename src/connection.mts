@@ -1,12 +1,17 @@
-import type {
-	CompiledQuery,
-	DatabaseConnection,
-	QueryResult,
-	TransactionSettings,
+import {
+	AbortedTransactionError,
+	type CompiledQuery,
+	type DatabaseConnection,
+	type QueryResult,
+	type TransactionSettings,
 } from 'kysely'
 import type { QueryRunner } from 'typeorm'
 
 import { ISOLATION_LEVELS } from './isolation-levels.mjs'
+import {
+	forgetTransactionOutcome,
+	getTransactionOutcome,
+} from './transaction-events.mjs'
 import { isObject } from './type-utils.mjs'
 
 const PRIVATE_GET_QUERY_RUNNER_METHOD: unique symbol = Symbol()
@@ -18,6 +23,10 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 	constructor(queryRunner: QueryRunner, isInTransaction = false) {
 		this.#isInTransaction = isInTransaction
 		this.#queryRunner = queryRunner
+
+		if (isInTransaction) {
+			forgetTransactionOutcome(queryRunner)
+		}
 	}
 
 	async beginTransaction(settings: TransactionSettings): Promise<void> {
@@ -31,6 +40,8 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 				`Isolation level '${kyselyIsolationLevel}' is not supported!`,
 			)
 		}
+
+		forgetTransactionOutcome(this.#queryRunner)
 
 		await this.#queryRunner.startTransaction(isolationLevel)
 
@@ -108,13 +119,27 @@ export class KyselyTypeORMConnection implements DatabaseConnection {
 
 	#assertTransactionNotSettled(): void {
 		if (
-			this.#isInTransaction &&
-			(this.#queryRunner.isReleased || !this.#queryRunner.isTransactionActive)
+			!this.#isInTransaction ||
+			(!this.#queryRunner.isReleased && this.#queryRunner.isTransactionActive)
 		) {
+			return
+		}
+
+		const outcome = getTransactionOutcome(this.#queryRunner)
+
+		if (outcome === 'rolled back') {
+			throw new AbortedTransactionError()
+		}
+
+		if (outcome === 'committed') {
 			throw new Error(
-				'The transaction was already committed or rolled back outside of Kysely!',
+				'The transaction was already committed outside of Kysely!',
 			)
 		}
+
+		throw new Error(
+			'The transaction was already committed or rolled back outside of Kysely!',
+		)
 	}
 
 	[PRIVATE_GET_QUERY_RUNNER_METHOD](): QueryRunner {
