@@ -1,4 +1,5 @@
 import {
+	type CompiledQuery,
 	createQueryId,
 	type DatabaseConnection,
 	type Driver,
@@ -61,11 +62,12 @@ export class KyselyTypeORMDriver implements Driver {
 		compileQuery: QueryCompiler['compileQuery'],
 	): Promise<void> {
 		if (!this.#isMssql) {
-			await this.#executeSavepointCommand(
-				connection,
-				'release savepoint',
-				savepointName,
-				compileQuery,
+			await connection.executeQuery(
+				this.#compileSavepointCommand(
+					'release savepoint',
+					savepointName,
+					compileQuery,
+				),
 			)
 		}
 	}
@@ -75,11 +77,12 @@ export class KyselyTypeORMDriver implements Driver {
 		savepointName: string,
 		compileQuery: QueryCompiler['compileQuery'],
 	): Promise<void> {
-		await this.#executeSavepointCommand(
-			connection,
-			this.#isMssql ? 'rollback transaction' : 'rollback to savepoint',
-			savepointName,
-			compileQuery,
+		await connection.executeQuery(
+			this.#compileSavepointCommand(
+				this.#isMssql ? 'rollback transaction' : 'rollback to savepoint',
+				savepointName,
+				compileQuery,
+			),
 		)
 	}
 
@@ -94,28 +97,26 @@ export class KyselyTypeORMDriver implements Driver {
 		savepointName: string,
 		compileQuery: QueryCompiler['compileQuery'],
 	): Promise<void> {
-		await this.#executeSavepointCommand(
-			connection,
-			this.#isMssql ? 'save transaction' : 'savepoint',
-			savepointName,
-			compileQuery,
+		await connection.executeQuery(
+			this.#compileSavepointCommand(
+				this.#isMssql ? 'save transaction' : 'savepoint',
+				savepointName,
+				compileQuery,
+			),
 		)
 	}
 
-	async #executeSavepointCommand(
-		connection: DatabaseConnection,
+	#compileSavepointCommand(
 		command: string,
 		savepointName: string,
 		compileQuery: QueryCompiler['compileQuery'],
-	): Promise<void> {
-		await connection.executeQuery(
-			compileQuery(
-				RawNode.createWithChildren([
-					RawNode.createWithSql(`${command} `),
-					IdentifierNode.create(savepointName),
-				]),
-				createQueryId(),
-			),
+	): CompiledQuery {
+		return compileQuery(
+			RawNode.createWithChildren([
+				RawNode.createWithSql(`${command} `),
+				IdentifierNode.create(savepointName),
+			]),
+			createQueryId(),
 		)
 	}
 }
