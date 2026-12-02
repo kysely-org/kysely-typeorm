@@ -236,3 +236,65 @@ export const kysely = new Kysely<Database>({
 	plugins: [new CamelCasePlugin()], // optional
 })
 ```
+
+### Transactions
+
+Kysely and TypeORM can share a transaction, so you can migrate one piece of code at a time without giving up atomicity.
+
+Use `fromTypeORMQueryRunner` to run Kysely queries in a transaction started by TypeORM. The transaction is still owned by TypeORM, so commit, roll back and release the query runner as usual:
+
+```ts
+import { fromTypeORMQueryRunner } from 'kysely-typeorm/transactions'
+import { kysely } from './kysely'
+import { dataSource } from './typeorm'
+
+const queryRunner = dataSource.createQueryRunner()
+
+await queryRunner.connect()
+await queryRunner.startTransaction()
+
+try {
+	await queryRunner.manager.save(person)
+
+	const trx = fromTypeORMQueryRunner(kysely, queryRunner)
+
+	await trx.insertInto('pet').values(pet).execute()
+
+	await queryRunner.commitTransaction()
+} catch (error) {
+	await queryRunner.rollbackTransaction()
+
+	throw error
+} finally {
+	await queryRunner.release()
+}
+```
+
+Use `fromKyselyTransaction` to run TypeORM queries in a transaction started by Kysely. The transaction is still owned by Kysely, so don't commit, roll back or release the query runner, and don't use it after the transaction ends:
+
+```ts
+import { fromKyselyTransaction } from 'kysely-typeorm/transactions'
+import { kysely } from './kysely'
+
+await kysely.transaction().execute(async (trx) => {
+	await trx.insertInto('person').values(person).execute()
+
+	const queryRunner = await fromKyselyTransaction(trx)
+
+	await queryRunner.manager.save(pet)
+})
+```
+
+Once TypeORM commits or rolls back a shared transaction, every Kysely query, commit or rollback in it throws instead of reaching the query runner.
+
+To know whether TypeORM committed or rolled back, pass TypeORM's `EventSubscriber` decorator to the dialect. Kysely then registers a subscriber in the data source's `subscribers` option, so it survives a re-initialization, and throws Kysely's `AbortedTransactionError` when TypeORM rolled back:
+
+```ts
+import { EventSubscriber } from 'typeorm'
+
+new KyselyTypeORMDialect({
+	kyselySubDialect,
+	typeORMDataSource: dataSource,
+	TypeORMEventSubscriber: EventSubscriber,
+})
+```

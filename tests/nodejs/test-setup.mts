@@ -154,7 +154,9 @@ export const CONFIGS: PerDialect<
 export async function initTest(dialect: TestedDialect): Promise<TestContext> {
 	const config = CONFIGS[dialect]
 
-	const typeORMDataSource = new DataSource(config.typeORMDataSourceOptions)
+	const typeORMDataSource = new DataSource({
+		...config.typeORMDataSourceOptions,
+	})
 
 	await typeORMDataSource.initialize()
 
