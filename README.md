@@ -1,7 +1,7 @@
 ![The Kysely duck mascot in a yellow hoodie stands beside an exhausted knight in orange and purple armor, representing TypeORM. The duck holds a glowing 'K' icon, while the knight holds a tattered scroll of complex code and bears a 'v1.0.0' emblem on their armor.](./assets/banner.jpeg)
 
 [![NPM Version](https://img.shields.io/npm/v/kysely-typeorm?style=flat&label=latest)](https://github.com/kysely-org/kysely-typeorm/releases/latest)
-[![Socket Badge](https://badge.socket.dev/npm/package/kysely-typeorm/0.3.0)](https://socket.dev/npm/package/kysely/overview/0.3.0)
+[![Socket Badge](https://badge.socket.dev/npm/package/kysely-typeorm/0.4.0)](https://socket.dev/npm/package/kysely/overview/0.4.0)
 [![Tests](https://github.com/kysely-org/kysely-typeorm/actions/workflows/test.yml/badge.svg)](https://github.com/kysely-org/kysely-typeorm)
 [![License](https://img.shields.io/github/license/kysely-org/kysely-typeorm?style=flat)](https://github.com/kysely-org/kysely-typeorm/blob/main/LICENSE)
 [![Issues](https://img.shields.io/github/issues-closed/kysely-org/kysely-typeorm?logo=github)](https://github.com/kysely-org/kysely-typeorm/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc)
