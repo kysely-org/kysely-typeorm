@@ -10,7 +10,7 @@ updates:
       default-days: 1
     directory: /
     ignore:
-      # pinned to the lowest supported TypeORM version on purpose.
+      # pinned to the lowest tested TypeORM version on purpose.
       - dependency-name: typeorm-lowest
     rebase-strategy: disabled
     versioning-strategy: increase

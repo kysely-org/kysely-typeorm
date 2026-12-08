@@ -46,7 +46,7 @@ jobs:
         node-version: [22.x, 24.x, 26.x]
         typeorm: [latest]
         include:
-          # lowest supported TypeORM version (see `typeorm-lowest` in package.json), on the lowest supported Node.js version.
+          # lowest tested TypeORM version (see `typeorm-lowest` in package.json), on the lowest supported Node.js version. 1.0.x has GHSA-2rp8-mm9q-fp49.
           - node-version: 22.x
             typeorm: 1.1.0
 
