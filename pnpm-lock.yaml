@@ -246,6 +246,9 @@ importers:
       typeorm:
         specifier: 1.1.4
         version: 1.1.4(better-sqlite3@13.2.0)(mssql@12.8.3)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0)
+      typeorm-lowest:
+        specifier: npm:typeorm@1.0.0
+        version: typeorm@1.0.0(better-sqlite3@13.2.0)(mssql@12.8.3)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0)
       typeorm-naming-strategies:
         specifier: 4.1.0
         version: 4.1.0(typeorm@1.1.4)
@@ -1390,6 +1393,58 @@ packages:
     resolution: {integrity: sha512-vPekJXzZOTZrdDvTl1YoM+w+sUIfQHG4kZTpbFYoTsufyv9NIBRe4Q+PdzhEAFA2std3D9LZHEb1EjE9zhRpiQ==}
     peerDependencies:
       typeorm: ^0.2.0 || ^0.3.0
+
+  typeorm@1.0.0:
+    resolution: {integrity: sha512-2mSKNqucP8vo+xQLP59xlHUcqLvG6qajxA7q7tnhJgeZjTrA6lK/Ar7LRyiAxdXhyXmGbIPsArPmcUB9Xg+M7w==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24.11.0}
+    hasBin: true
+    peerDependencies:
+      '@google-cloud/spanner': ^8.0.0
+      '@sap/hana-client': ^2.14.22
+      better-sqlite3: ^12.0.0
+      ioredis: ^5.0.4
+      mongodb: ^7.0.0
+      mssql: ^12.0.0
+      mysql2: ^3.15.3
+      oracledb: ^6.3.0
+      pg: ^8.5.1
+      pg-native: ^3.0.0
+      pg-query-stream: ^4.0.0
+      redis: ^5.0.0
+      sql.js: ^1.4.0
+      ts-node: ^10.9.2
+      typeorm-aurora-data-api-driver: ^3.0.0
+    peerDependenciesMeta:
+      '@google-cloud/spanner':
+        optional: true
+      '@sap/hana-client':
+        optional: true
+      better-sqlite3:
+        optional: true
+      ioredis:
+        optional: true
+      mongodb:
+        optional: true
+      mssql:
+        optional: true
+      mysql2:
+        optional: true
+      oracledb:
+        optional: true
+      pg:
+        optional: true
+      pg-native:
+        optional: true
+      pg-query-stream:
+        optional: true
+      redis:
+        optional: true
+      sql.js:
+        optional: true
+      ts-node:
+        optional: true
+      typeorm-aurora-data-api-driver:
+        optional: true
 
   typeorm@1.1.4:
     resolution: {integrity: sha512-IM1ILTrrDWCfl10GVk2wAMS7ek0Lw0h1XpvENCv6GLMS7QGt45zYe9m+iUM2EweXYSQVyIGefaZ64nHkdHIv3w==}
@@ -2536,6 +2591,29 @@ snapshots:
   typeorm-naming-strategies@4.1.0(typeorm@1.1.4):
     dependencies:
       typeorm: 1.1.4(better-sqlite3@13.2.0)(mssql@12.8.3)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0)
+
+  typeorm@1.0.0(better-sqlite3@13.2.0)(mssql@12.8.3)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0):
+    dependencies:
+      '@sqltools/formatter': 1.2.5
+      ansis: 4.5.0
+      dayjs: 1.11.23
+      debug: 4.4.3
+      dedent: 1.7.2
+      reflect-metadata: 0.2.2
+      sql-highlight: 6.1.0
+      tinyglobby: 0.2.17
+      tslib: 2.9.1
+      yargs: 18.2.0
+    optionalDependencies:
+      better-sqlite3: 13.2.0
+      mssql: 12.8.3
+      mysql2: 3.26.0(@types/node@26.6.11)
+      pg: 8.23.1
+      pg-query-stream: 4.17.1(pg@8.23.1)
+      sql.js: 1.17.0
+    transitivePeerDependencies:
+      - babel-plugin-macros
+      - supports-color
 
   typeorm@1.1.4(better-sqlite3@13.2.0)(mssql@12.8.3)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0):
     dependencies:

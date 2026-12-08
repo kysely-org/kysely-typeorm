@@ -66,6 +66,7 @@
     "sql.js": "1.17.0",
     "tsdown": "0.23.7",
     "typeorm": "1.1.4",
+    "typeorm-lowest": "npm:typeorm@1.0.0",
     "typeorm-naming-strategies": "4.1.0",
     "typescript": "7.0.2",
     "vitest": "5.1.2"

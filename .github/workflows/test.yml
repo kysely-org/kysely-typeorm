@@ -34,9 +34,9 @@ jobs:
   node:
     concurrency:
       cancel-in-progress: ${{ github.ref_name != 'main' }}
-      group: ${{ github.workflow }}-node-${{ matrix.node-version }}-${{ github.event.pull_request.number || github.sha }}
+      group: ${{ github.workflow }}-node-${{ matrix.node-version }}-${{ matrix.typeorm }}-${{ github.event.pull_request.number || github.sha }}
 
-    name: Node.js ${{ matrix.node-version }}
+    name: Node.js ${{ matrix.node-version }}${{ matrix.typeorm != 'latest' && format(', TypeORM {0}', matrix.typeorm) || '' }}
     runs-on: ubuntu-latest
 
     strategy:
@@ -44,6 +44,11 @@ jobs:
       matrix:
         # https://endoflife.date/nodejs
         node-version: [22.x, 24.x, 26.x]
+        typeorm: [latest]
+        include:
+          # lowest supported TypeORM version (see `typeorm-lowest` in package.json), on the lowest supported Node.js version.
+          - node-version: 22.x
+            typeorm: 1.0.0
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -72,6 +77,8 @@ jobs:
         timeout-minutes: 5
 
       - name: Test
+        env:
+          TYPEORM_VERSION: ${{ matrix.typeorm != 'latest' && 'lowest' || '' }}
         run: pnpm test
 
   deno:
