@@ -116,6 +116,9 @@ export const CONFIGS: PerDialect<
 			...BASE_DATA_SOURCE_OPTIONS,
 			bigNumberStrings: true,
 			database: 'kysely_test',
+			extra: {
+				allowPublicKeyRetrieval: true,
+			},
 			host: 'localhost',
 			password: 'kysely',
 			poolSize: POOL_SIZE,
