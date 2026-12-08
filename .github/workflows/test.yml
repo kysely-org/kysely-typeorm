@@ -48,7 +48,7 @@ jobs:
         include:
           # lowest supported TypeORM version (see `typeorm-lowest` in package.json), on the lowest supported Node.js version.
           - node-version: 22.x
-            typeorm: 1.0.0
+            typeorm: 1.1.0
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
