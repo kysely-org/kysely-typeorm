@@ -220,8 +220,8 @@ importers:
         specifier: 12.8.4
         version: 12.8.4
       mysql2:
-        specifier: 3.26.0
-        version: 3.26.0(@types/node@26.6.11)
+        specifier: 3.26.1
+        version: 3.26.1(@types/node@26.6.11)
       pathe:
         specifier: 2.0.3
         version: 2.0.3
@@ -245,10 +245,10 @@ importers:
         version: 0.23.7(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.0.2)
       typeorm:
         specifier: 1.1.4
-        version: 1.1.4(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0)
+        version: 1.1.4(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.1)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0)
       typeorm-lowest:
         specifier: npm:typeorm@1.1.0
-        version: typeorm@1.1.0(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0)
+        version: typeorm@1.1.0(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.1)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0)
       typeorm-naming-strategies:
         specifier: 4.1.0
         version: 4.1.0(typeorm@1.1.4)
@@ -1103,8 +1103,8 @@ packages:
     engines: {node: '>=18.19.0'}
     hasBin: true
 
-  mysql2@3.26.0:
-    resolution: {integrity: sha512-zM3GPCWL1gHvOr+9IWoYxKLTWGQlY1n+m1lTRClgXp6IN+xcSpoZC+XMJbH3i+0ZRZPxCIxbPjn2uuVpGO90Hg==}
+  mysql2@3.26.1:
+    resolution: {integrity: sha512-oaKGziozCVXn3/UQyGIvtSqdWyjbPx04+7/p9QAWOmPkUVSirQpzYaiT6stQys2dOeakrHvM4q46YUXpmUkt8w==}
     engines: {node: '>= 8.0'}
     peerDependencies:
       '@types/node': '>= 8'
@@ -2327,7 +2327,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  mysql2@3.26.0(@types/node@26.6.11):
+  mysql2@3.26.1(@types/node@26.6.11):
     dependencies:
       '@types/node': 26.6.11
       aws-ssl-profiles: 1.1.2
@@ -2590,9 +2590,9 @@ snapshots:
 
   typeorm-naming-strategies@4.1.0(typeorm@1.1.4):
     dependencies:
-      typeorm: 1.1.4(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0)
+      typeorm: 1.1.4(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.1)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0)
 
-  typeorm@1.1.0(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0):
+  typeorm@1.1.0(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.1)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0):
     dependencies:
       '@sqltools/formatter': 1.2.5
       ansis: 4.5.0
@@ -2607,7 +2607,7 @@ snapshots:
     optionalDependencies:
       better-sqlite3: 13.2.0
       mssql: 12.8.4
-      mysql2: 3.26.0(@types/node@26.6.11)
+      mysql2: 3.26.1(@types/node@26.6.11)
       pg: 8.23.1
       pg-query-stream: 4.17.1(pg@8.23.1)
       sql.js: 1.17.0
@@ -2615,7 +2615,7 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  typeorm@1.1.4(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.0)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0):
+  typeorm@1.1.4(better-sqlite3@13.2.0)(mssql@12.8.4)(mysql2@3.26.1)(pg-query-stream@4.17.1)(pg@8.23.1)(sql.js@1.17.0):
     dependencies:
       '@sqltools/formatter': 1.2.5
       ansis: 4.5.0
@@ -2630,7 +2630,7 @@ snapshots:
     optionalDependencies:
       better-sqlite3: 13.2.0
       mssql: 12.8.4
-      mysql2: 3.26.0(@types/node@26.6.11)
+      mysql2: 3.26.1(@types/node@26.6.11)
       pg: 8.23.1
       pg-query-stream: 4.17.1(pg@8.23.1)
       sql.js: 1.17.0
