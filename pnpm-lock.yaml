@@ -208,8 +208,8 @@ importers:
         specifier: 13.2.0
         version: 13.2.0
       jsr:
-        specifier: 0.14.3
-        version: 0.14.3
+        specifier: 0.16.1
+        version: 0.16.1
       kysely:
         specifier: 0.29.9
         version: 0.29.9
@@ -842,6 +842,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -965,8 +966,8 @@ packages:
     resolution: {integrity: sha512-MT/xP0CrubFRNLNKvxJ2BYfy53Zkm++5bX9dtuPbqAeQpTVe0MQTFhao8+Cp//EmJp244xt6Drw/GVEGCUj40g==}
     engines: {node: '>=12', npm: '>=6'}
 
-  jsr@0.14.3:
-    resolution: {integrity: sha512-PGxnDepx7vwJoZQe2SHbyBiFfpGwsOKmX4kn/wZZqfMafV7fjXqTxSaX6lp9QHYkSTLKkER+P/wmrZY3gVJNzg==}
+  jsr@0.16.1:
+    resolution: {integrity: sha512-a2BCF8RTDRmyijQfMIulEuzqNVFvUxKm7MgCijtNMuapV2O5qeI59ifvxH1+iQ6jcsFAkJXsxOlwrnGP11lFVw==}
     hasBin: true
 
   jwa@2.0.1:
@@ -1282,10 +1283,6 @@ packages:
 
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
-
-  semiver@1.1.0:
-    resolution: {integrity: sha512-QNI2ChmuioGC1/xjyYwyZYADILWyW6AmS1UH6gDj/SFUUUS4MBAWs/7mxnkRPc/F4iHezDP+O8t0dO8WHiEOdg==}
-    engines: {node: '>=6'}
 
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
@@ -2220,10 +2217,9 @@ snapshots:
       ms: 2.1.3
       semver: 7.8.6
 
-  jsr@0.14.3:
+  jsr@0.16.1:
     dependencies:
       node-stream-zip: 1.16.0
-      semiver: 1.1.0
 
   jwa@2.0.1:
     dependencies:
@@ -2496,8 +2492,6 @@ snapshots:
   safe-buffer@5.2.1: {}
 
   safer-buffer@2.1.2: {}
-
-  semiver@1.1.0: {}
 
   semver@7.8.6: {}
 
