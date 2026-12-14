@@ -11,6 +11,7 @@ import {
 
 import type { KyselyTypeORMDialectConfig } from './config.mjs'
 import { KyselyTypeORMConnection } from './connection.mjs'
+import { subscribeToTransactionEvents } from './transaction-events.mjs'
 
 export class KyselyTypeORMDriver implements Driver {
 	readonly #config: KyselyTypeORMDialectConfig
@@ -33,6 +34,8 @@ export class KyselyTypeORMDriver implements Driver {
 		connection: KyselyTypeORMConnection,
 		settings: TransactionSettings,
 	): Promise<void> {
+		subscribeToTransactionEvents(this.#config)
+
 		await connection.beginTransaction(settings)
 	}
 
