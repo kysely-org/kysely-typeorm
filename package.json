@@ -48,7 +48,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
     "@biomejs/biome": "2.6.9",
-    "@tsconfig/node22": "22.0.7",
+    "@tsconfig/node22": "22.0.8",
     "@types/lodash": "4.17.28",
     "@types/node": "26.6.11",
     "@types/pg": "8.23.1",
