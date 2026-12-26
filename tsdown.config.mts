@@ -6,7 +6,7 @@ export default defineConfig({
 		profile: 'esm-only',
 	},
 	dts: true,
-	entry: 'src/index.mts',
+	entry: ['src/index.mts', 'src/transactions.mts'],
 	exports: true,
 	publint: true,
 })
